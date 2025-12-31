@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import AppBar from "../components/AppBar";
-import { useTodosStore } from "../store/useTodoStore";
+import { useTodoStore } from "../store/useTodoStore";
 
 export default function TodoListScreen({ navigation }) {
     // Get todos and addTodo from Zustand store
-    const todos = useTodosStore((state) => state.todos);
-    const addTodo = useTodosStore((state) => state.addTodo);
+    const todos = useTodoStore((state) => state.todos);
+    const addTodo = useTodoStore((state) => state.addTodo);
+
 
     useEffect(() => {
         addTodo({ id: 1, title: "Faire les courses" });
@@ -22,8 +23,9 @@ export default function TodoListScreen({ navigation }) {
                 keyExtractor={(i) => i.id.toString()}
                 renderItem={({ item }) => (
                     <TouchableOpacity
-                        onPress={() => navigation.navigate("Détails", item)}
+                        onPress={() => navigation.navigate("Details", item)}
                     >
+
                         <Text style={{ padding: 10, fontSize: 18 }}>
                             {item.title}
                         </Text>
